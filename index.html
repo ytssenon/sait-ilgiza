@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сайт Ильгиза</title>
+<meta name="description" content="Магазин 3D-фигурок и студия Ильгиза: фиолетовый банан, который крутится, тянется и чистится от скролла.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Сайт Ильгиза">
+<meta property="og:description" content="Листай вниз: банан оживёт.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.min.js">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<noscript><style>.intro{display:none}.is-loading body{overflow:auto}</style></noscript>
+</head>
+<body>
+
+<!-- Заставка: три раздела складываются в три полоски меню -->
+<div class="intro" aria-hidden="true">
+  <div class="intro__band" style="--c:var(--violet)"><span>О наших услугах</span></div>
+  <div class="intro__band" style="--c:var(--red)"><span>Контакты</span></div>
+  <div class="intro__band" style="--c:#000"><span>Ильгиз</span></div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <nav class="menu" aria-label="Разделы">
+    <a class="menu__item" href="#/uslugi" data-go="uslugi"><span class="menu__word">О наших услугах</span></a>
+    <a class="menu__item" href="#/kontakty" data-go="kontakty"><span class="menu__word">Контакты</span></a>
+    <a class="menu__item" href="#/ilgiz" data-go="ilgiz"><span class="menu__word">Ильгиз</span></a>
+  </nav>
+
+  <div class="search" role="search">
+    <div class="search__chips" aria-label="Популярное"></div>
+    <div class="search__row">
+      <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <div class="search__field">
+        <span class="search__ghost" aria-hidden="true"></span>
+        <input id="q" type="text" placeholder="Поиск по сайту" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="both" aria-label="Поиск по сайту">
+      </div>
+      <button class="search__clear" type="button" aria-label="Очистить поиск" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="search__found" id="found" role="listbox" aria-label="Результаты"></div>
+  </div>
+
+  <div class="top__right">
+    <button class="theme" type="button" aria-label="Включить тёмную тему">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <mask id="bite"><rect width="48" height="48" fill="#fff"/><circle class="theme__bite" cx="31" cy="17" r="10" fill="#000"/></mask>
+        <circle class="theme__disc" cx="24" cy="24" r="12" mask="url(#bite)"/>
+        <g class="theme__rays"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.2 9.2l4.2 4.2M34.6 34.6l4.2 4.2M9.2 38.8l4.2-4.2M34.6 13.4l4.2-4.2"/></g>
+      </svg>
+    </button>
+    <button class="btn btn--ink reg" type="button" aria-haspopup="dialog">
+      <svg class="reg__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.4 4-6.5 8-6.5s7.200 2.100 8 6.500"/></svg>
+      <span class="reg__text">Регистрация</span>
+    </button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero" aria-labelledby="title">
+    <h1 class="hero__title" id="title" aria-label="САЙТ ИЛЬГИЗА"><span class="hero__word">САЙТ</span> <span class="hero__word">ИЛЬГИЗА</span></h1>
+    <button class="hero__poke" type="button" aria-label="Толкнуть банан"></button>
+    <p class="hero__hint">Листай вниз, банан оживёт. А ещё его можно толкнуть.</p>
+    <div class="hero__about">
+      <p>3D-фигурки, сайты и анимация. Всё, что ты видишь, вылеплено в Blender и слушается твоей мыши.</p>
+      <a class="btn btn--violet" href="#shop" data-scroll="#shop">Смотреть фигурки</a>
+    </div>
+  </section>
+
+  <section class="story" aria-label="Что умеет банан">
+    <div class="story__pin">
+      <div class="story__word" style="color:var(--violet-t)"><b>Крутится</b><span>как штопор, туда и обратно</span></div>
+      <div class="story__word" style="color:var(--red-t)"><b>Тянется</b><span>почти вдвое и обратно без следа</span></div>
+      <div class="story__word"><b>Чистится</b><span>сам, на пять ровных долек</span></div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop" aria-labelledby="shop-t">
+    <div class="shop__head">
+      <h2 class="h2" id="shop-t">Фигурки по 15$</h2>
+      <p>Наведи на карточку, она подрастёт. Нажми, и она перевернётся.</p>
+    </div>
+    <div class="shop__grid"></div>
+  </section>
+
+  <section class="doors" aria-label="Разделы сайта">
+    <a class="door" href="#/uslugi" data-go="uslugi" style="--c:var(--violet)"><span class="door__run" aria-hidden="true"></span><span class="door__word">О наших услугах</span></a>
+    <a class="door" href="#/kontakty" data-go="kontakty" style="--c:var(--red)"><span class="door__run" aria-hidden="true"></span><span class="door__word">Контакты</span></a>
+    <a class="door" href="#/ilgiz" data-go="ilgiz" style="--c:#000"><span class="door__run" aria-hidden="true"></span><span class="door__word">Ильгиз</span></a>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-t">
+    <h2 class="h2" id="faq-t">Частые вопросы</h2>
+    <div class="faq__list"></div>
+  </section>
+
+  <footer class="end">
+    <p class="end__text">-Упс! ты долистал до конца :(</p>
+    <button class="btn btn--red" type="button" data-scroll="top">Вернуться наверх</button>
+  </footer>
+</main>
+
+<!-- ======================= страницы разделов ======================= -->
+<section class="page" id="p-uslugi" data-page="uslugi" style="--c:var(--violet);--ts:7.400vw" aria-labelledby="t-uslugi" hidden>
+  <button class="page__close" type="button">Свернуть</button>
+  <h2 class="page__title" id="t-uslugi" tabindex="-1">О наших услугах</h2>
+  <div class="page__body">
+    <p class="lead">Делаем вещи, которые хочется потрогать через экран. Нажми на услугу, чтобы узнать, что внутри.</p>
+    <div class="serv"></div>
+    <h3 class="h3">Как проходит работа</h3>
+    <ol class="steps">
+      <li><b>Заявка</b>Ты пишешь пару слов о задаче. Мы задаём вопросы и называем срок.</li>
+      <li><b>Эскиз</b>Показываем формы, цвета и движение на одном экране.</li>
+      <li><b>Сборка</b>Лепим 3D, верстаем, оживляем. Ссылку на черновик видно всё время.</li>
+      <li><b>Запуск</b>Выкладываем на твой адрес и передаём все исходники.</li>
+    </ol>
+    <a class="btn btn--white" href="#/kontakty" data-go="kontakty">Обсудить задачу</a>
+  </div>
+</section>
+
+<section class="page" id="p-kontakty" data-page="kontakty" style="--c:var(--red);--ts:11vw" aria-labelledby="t-kontakty" hidden>
+  <button class="page__close" type="button">Свернуть</button>
+  <h2 class="page__title" id="t-kontakty" tabindex="-1">Контакты</h2>
+  <div class="page__body page__body--split">
+    <div>
+      <p class="lead">Напиши, что хочется сделать. Хватит одного предложения.</p>
+      <ul class="contacts"></ul>
+      <form class="write" novalidate>
+        <label class="field"><span>Как тебя зовут</span><input name="who" autocomplete="name" required></label>
+        <label class="field"><span>Что сделать</span><textarea name="what" rows="3" required></textarea></label>
+        <button class="btn btn--white" type="submit">Написать письмо</button>
+        <p class="note">Откроется твоя почта с готовым текстом. Сайт ничего не отправляет сам.</p>
+      </form>
+    </div>
+    <img class="page__art" src="assets/img/canva-phone.webp" width="1000" height="1250" loading="lazy" alt="Фиолетовый дисковый телефон с парящей трубкой">
+  </div>
+</section>
+
+<section class="page" id="p-ilgiz" data-page="ilgiz" style="--c:#000;--ts:14vw" aria-labelledby="t-ilgiz" hidden>
+  <button class="page__close" type="button">Свернуть</button>
+  <h2 class="page__title" id="t-ilgiz" tabindex="-1">Ильгиз</h2>
+  <div class="page__body page__body--split">
+    <div>
+      <p class="lead">Привет! Я Ильгиз, и это мой сайт. Здесь живут 3D-фигурки, анимации и идеи, которым не нашлось места в обычных проектах.</p>
+      <p class="text">Мне нравится, когда сайт отвечает на каждое движение: полоска превращается в слово, слово в страницу, а банан в штопор. Если тебе такое тоже нравится, мы сработаемся.</p>
+      <h3 class="h3">Из чего собран сайт</h3>
+      <dl class="made">
+        <div><dt>Blender</dt><dd>банан с раскрывающейся кожурой и восемь фигурок</dd></div>
+        <div><dt>Canva</dt><dd>иллюстрации на страницах «Контакты» и «Ильгиз»</dd></div>
+        <div><dt>Three.js</dt><dd>живой банан на главном экране</dd></div>
+        <div><dt>GSAP</dt><dd>все переходы, колода и прыжки в корзину</dd></div>
+        <div><dt>Unbounded и Onest</dt><dd>шрифты с родной кириллицей</dd></div>
+      </dl>
+      <a class="btn btn--white" href="#/kontakty" data-go="kontakty">Написать Ильгизу</a>
+    </div>
+    <img class="page__art page__art--bare" src="assets/img/canva-ilgiz.webp" width="1000" height="1250" loading="lazy" alt="Фиолетовый банан в наушниках и красных очках на красном шаре">
+  </div>
+</section>
+
+<!-- ======================= покупка ======================= -->
+<section class="checkout" aria-labelledby="t-buy" hidden>
+  <div class="checkout__in">
+    <div class="checkout__bg"></div>
+    <button class="page__close checkout__close" type="button">Назад в магазин</button>
+    <div class="checkout__deck">
+      <button class="deck" type="button" aria-label="Перелистнуть колоду"></button>
+      <p class="deck__hint">Нажми на колоду, чтобы перелистнуть</p>
+    </div>
+    <form class="pay" novalidate autocomplete="off">
+      <h2 class="h2" id="t-buy" tabindex="-1">Твой заказ</h2>
+      <ul class="order"></ul>
+      <p class="order__total"><span>Итого</span><b></b></p>
+
+      <fieldset class="ways">
+        <legend class="h3">Чем платим</legend>
+        <label class="way"><input type="radio" name="way" value="card" checked><span>Карта</span></label>
+        <label class="way"><input type="radio" name="way" value="sbp"><span>СБП</span></label>
+        <label class="way"><input type="radio" name="way" value="fruit"><span>Бананы</span></label>
+      </fieldset>
+      <p class="demo"><b>Это демо-касса.</b> Деньги не списываются, данные никуда не уходят и не сохраняются. Настоящую карту вводить не нужно.</p>
+
+      <div class="panel" data-way="card">
+        <div class="plastic" aria-hidden="true"><div class="plastic__in">
+          <div class="plastic__side plastic__front"><i class="plastic__chip"></i><span class="plastic__num">•••• •••• •••• ••••</span><span class="plastic__row"><span class="plastic__name">ИМЯ НА КАРТЕ</span><span class="plastic__exp">ММ/ГГ</span></span></div>
+          <div class="plastic__side plastic__back"><i class="plastic__tape"></i><span class="plastic__cvv">•••</span></div>
+        </div></div>
+        <div class="panel__grid">
+          <label class="field field--wide"><span>Номер карты</span><input data-f="num" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off"></label>
+          <label class="field"><span>Срок</span><input data-f="exp" inputmode="numeric" maxlength="5" placeholder="ММ/ГГ" autocomplete="off"></label>
+          <label class="field"><span>Код с оборота</span><input data-f="cvv" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off"></label>
+          <label class="field field--wide"><span>Имя на карте</span><input data-f="name" maxlength="22" placeholder="ILGIZ" autocomplete="off"></label>
+        </div>
+        <button class="link" type="button" data-fill="card">Заполнить тестовыми данными</button>
+      </div>
+      <div class="panel" data-way="sbp" hidden>
+        <label class="field"><span>Телефон для СБП</span><input data-f="tel" inputmode="tel" maxlength="18" placeholder="+7 000 000-00-00" autocomplete="off"></label>
+        <button class="link" type="button" data-fill="sbp">Заполнить тестовыми данными</button>
+      </div>
+      <div class="panel" data-way="fruit" hidden>
+        <p class="fruit__rate">Один банан стоит 5$. Отсчитай нужное количество.</p>
+        <label class="field"><span>Бананов на весах: <b class="fruit__n">0</b></span><input data-f="fruit" type="range" min="0" max="30" value="0"></label>
+      </div>
+      <p class="pay__err" role="alert"></p>
+      <button class="btn btn--violet pay__go" type="submit"><span class="pay__label">Подтвердить</span><svg class="pay__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button>
+    </form>
+    <div class="done" hidden>
+      <h2 class="h1" tabindex="-1">Готово, заказ собран!</h2>
+      <p class="lead"></p>
+      <button class="btn btn--violet" type="button">Вернуться в магазин</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= корзина ======================= -->
+<aside class="cart" aria-label="Корзина">
+  <div class="cart__pics" aria-hidden="true"></div>
+  <div class="cart__sum"><span class="cart__n" aria-hidden="true"></span><span class="cart__price"></span></div>
+  <button class="btn btn--red cart__buy" type="button">Купить</button>
+</aside>
+<p class="sr" aria-live="polite" id="say"></p>
+
+<!-- ======================= регистрация ======================= -->
+<div class="shade" hidden></div>
+<div class="auth" role="dialog" aria-modal="true" aria-labelledby="t-auth" hidden>
+  <div class="auth__in">
+    <button class="auth__x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <form class="auth__form" novalidate>
+      <h2 class="h2" id="t-auth" tabindex="-1">Регистрация</h2>
+      <div class="auth__google"></div>
+      <p class="auth__or">или по почте</p>
+      <label class="field"><span>Имя</span><input name="name" autocomplete="off" maxlength="24"></label>
+      <label class="field"><span>Почта</span><input name="mail" type="email" autocomplete="off"></label>
+      <label class="field field--pass"><span>Пароль</span><input name="pass" type="password" autocomplete="new-password" aria-describedby="rules"><button class="eye" type="button" aria-pressed="false">Показать</button></label>
+      <ul class="rules" id="rules"><li data-r="len">от 8 символов</li><li data-r="spec">специальный символ, например ! или @</li></ul>
+      <p class="auth__err" role="alert"></p>
+      <button class="btn btn--violet" type="submit">Создать аккаунт</button>
+      <p class="note">Это демо без сервера: пароль нигде не хранится, запомнится только имя в этом браузере.</p>
+    </form>
+    <div class="auth__me" hidden>
+      <div class="auth__ava" aria-hidden="true"></div>
+      <h2 class="h2"></h2>
+      <p>Ты вошёл на сайт. Имя хранится только в этом браузере.</p>
+      <button class="btn btn--ink" type="button">Выйти</button>
+    </div>
+  </div>
+  <button class="auth__bar" type="button" aria-label="Смахни вверх или нажми, чтобы закрыть"><i></i></button>
+</div>
+
+<div class="toast" role="status"></div>
+<noscript><p style="padding:120px 24px 24px">Для этого сайта нужен JavaScript: без него банан не крутится.</p></noscript>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
